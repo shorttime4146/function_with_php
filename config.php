@@ -73,16 +73,29 @@
         global $db_conn;
 
         foreach($data_arr as $key=>$val){
-           $data[]=$key .="'" .$val ."'";
+           $data[]=$key ."='" .$val ."'";
         }
         $val_str=implode(",",$data);
 
         $sql="update $table_name set $val_str where $whereCond";
         
         if($db_conn->query($sql)==1){
-            return"Data Update Successfully.";
+            header("Location:profile.php");
         }else{
             return"Data Update Failed. </br>".$db_conn->error;
+        }
+    }
+
+    function delete_sql($tabale_name, $whereCond="1"){
+        global $db_conn;
+
+        $sql="delete from $tabale_name where $whereCond";
+        $data=$db_conn->query($sql);
+
+        if($db_conn->affected_rows>0){
+            header("Location:profile.php");
+        }else{
+            return $sql;
         }
     }
 ?>

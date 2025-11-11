@@ -1,7 +1,8 @@
 <?php
     require('config.php');
-    
-    $result=delete_sql("resigter","id=16");
+
+    $id=$_GET["del_id"];
+    $result=delete_sql("resigter","id=$id");
     echo $result;
     
 ?>
